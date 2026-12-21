@@ -1,0 +1,621 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#050505">
+    <meta name="color-scheme" content="dark">
+
+    <title>Arjun | 3D Portfolio</title>
+
+    <meta name="description"
+        content="Arjun - Software Developer, Python Developer, Flutter Developer and Cybersecurity Enthusiast. Explore my interactive 3D portfolio.">
+
+    <!-- SEO -->
+    <meta name="keywords"
+        content="Arjun, Software Developer, Python Developer, Flutter Developer, AI, Cybersecurity, Portfolio">
+
+    <meta name="author" content="Arjun">
+
+    <!-- Social Sharing -->
+    <meta property="og:title" content="Arjun | 3D Portfolio">
+    <meta property="og:description"
+        content="Software Developer | Python | Flutter | AI & Cybersecurity">
+    <meta property="og:type" content="website">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Arjun | 3D Portfolio">
+    <meta name="twitter:description"
+        content="Software Developer | Python | AI & Cybersecurity">
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23050505'/%3E%3Ctext x='50' y='68' font-size='60' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23d6ad55'%3EA%3C/text%3E%3C/svg%3E">
+
+    <!-- Fonts & Draco Decoder -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/src/css/style.css">
+
+</head>
+
+<body>
+
+    <!-- No JavaScript -->
+    <noscript>
+        <div class="fallback" style="display:flex">
+            <h1>ARJUN<span>.</span></h1>
+            <p>This portfolio requires JavaScript.</p>
+            <p>Software Developer | Python | AI & Cybersecurity</p>
+            <p>
+                <a href="mailto:arjunkizhakkumpuram@gmail.com">
+                    arjunkizhakkumpuram@gmail.com
+                </a>
+            </p>
+        </div>
+    </noscript>
+
+
+    <!-- WebGL Fallback -->
+    <div class="fallback" id="fallback" role="alert">
+
+        <h1>ARJUN<span>.</span></h1>
+
+        <p>Your browser or device can't run the 3D experience.</p>
+
+        <p>
+            Software Developer | Python | AI & Cybersecurity
+        </p>
+
+        <p>
+            <a href="mailto:arjunkizhakkumpuram@gmail.com">
+                Contact Me
+            </a>
+        </p>
+
+    </div>
+
+
+    <!-- LOADER -->
+    <div id="loader" role="status" aria-live="polite">
+
+        <h1>ARJUN<span>.</span></h1>
+
+        <p>INITIALIZING EXPERIENCE...</p>
+
+        <div class="loader-bar">
+            <span id="loader-fill"></span>
+        </div>
+
+        <p id="loader-percent">0%</p>
+
+    </div>
+
+
+    <!-- THREE JS SCENE -->
+    <div id="scene" aria-hidden="true"></div>
+
+
+    <!-- SCROLL PROGRESS -->
+    <div class="progress" aria-hidden="true">
+        <span id="progress-fill"></span>
+    </div>
+
+
+    <!-- SECTION NAVIGATION -->
+    <nav class="dots" aria-label="Portfolio sections">
+
+        <button type="button" class="dot" data-step="hero" aria-label="Jump to Home">
+            <i>Home</i>
+        </button>
+
+        <button type="button" class="dot" data-step="about" aria-label="Jump to About">
+            <i>About</i>
+        </button>
+
+        <button type="button" class="dot" data-step="skills" aria-label="Jump to Skills">
+            <i>Skills</i>
+        </button>
+
+        <button type="button" class="dot" data-step="projects" aria-label="Jump to Projects">
+            <i>Projects</i>
+        </button>
+
+        <button type="button" class="dot" data-step="contact" aria-label="Jump to Contact">
+            <i>Contact</i>
+        </button>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                WELCOME TO MY DIGITAL WORLD
+            </p>
+
+            <h1>
+                BUILDING THE<br>
+                <span>FUTURE</span>
+            </h1>
+
+            <p class="subtitle">
+                Software Developer | Python Developer |
+                Flutter Developer | AI & Cybersecurity
+            </p>
+
+            <p class="scroll-text">
+                SCROLL TO EXPLORE ↓
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- ACCESSIBLE SKILLS -->
+    <ul class="sr-only" aria-label="Technical skills and tools">
+
+        <li>Python</li>
+        <li>Java</li>
+        <li>JavaScript</li>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>Flask</li>
+        <li>Flutter</li>
+        <li>Artificial Intelligence</li>
+        <li>Machine Learning</li>
+        <li>Cybersecurity</li>
+        <li>Ethical Hacking</li>
+        <li>Linux</li>
+        <li>Three.js</li>
+        <li>GSAP</li>
+        <li>Vite</li>
+        <li>Git</li>
+        <li>GitHub</li>
+        <li>VS Code</li>
+        <li>Android Studio</li>
+        <li>SQLite</li>
+        <li>Wireshark</li>
+        <li>Postman</li>
+
+    </ul>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="tunnel-text"
+            id="t-about"
+            aria-labelledby="about-title">
+
+            <p class="tag">
+                01 / ABOUT
+            </p>
+
+            <h2 id="about-title">
+                ABOUT ME
+            </h2>
+
+            <p>
+                I'm Arjun, a final-year Master of Computer
+                Applications (MCA) student passionate about
+                software development, artificial intelligence
+                and emerging technologies.
+            </p>
+
+            <p>
+                I enjoy building innovative applications
+                using Python, modern web technologies and
+                Flutter. I am also interested in cybersecurity,
+                ethical hacking and application security.
+            </p>
+
+            <p>
+                My goal is to create practical technology
+                solutions that solve real-world problems
+                while continuously improving my technical skills.
+            </p>
+
+            <ul class="facts">
+
+                <li>
+                    <strong>Based in</strong>
+                    Kerala, India
+                </li>
+
+                <li>
+                    <strong>Education</strong>
+                    Master of Computer Applications
+                </li>
+
+                <li>
+                    <strong>Specialization</strong>
+                    Software Development & Cybersecurity
+                </li>
+
+                <li>
+                    <strong>Interests</strong>
+                    AI, Python, Flutter, Ethical Hacking
+                </li>
+
+                <li>
+                    <strong>Status</strong>
+                    Open to Opportunities
+                </li>
+
+            </ul>
+
+        </section>
+
+
+        <!-- SKILLS SECTION -->
+        <section class="tunnel-text top"
+            id="t-skills"
+            aria-labelledby="skills-title">
+
+            <p class="tag">
+                02 // NEURAL STACK &amp; TOOLS
+            </p>
+
+            <h2 id="skills-title">
+                SKILLS &amp; ARSENAL
+            </h2>
+
+            <p>
+                Core engineering stack, security frameworks, and daily development tools.
+            </p>
+
+            <img
+                class="skills-tools-image"
+                src="/skills-tools.svg"
+                alt="Skills and tools: Python, Java, JavaScript, HTML, CSS, Flutter, Flask, AI, cybersecurity, Linux, Three.js, Git, VS Code, SQLite and Wireshark"
+                width="980"
+                height="250"
+            >
+
+            <div class="cards skills-grid">
+
+                <article class="card skill-card">
+                    <div class="skill-hud">
+                        <span class="skill-code">MOD.01 // CORE</span>
+                        <span class="skill-status"><i></i>READY</span>
+                    </div>
+                    <h3>Programming</h3>
+                    <p>Python, Java, JavaScript</p>
+                    <span class="chips">
+                        <b>Python</b>
+                        <b>Java</b>
+                        <b>JavaScript</b>
+                    </span>
+                </article>
+
+
+                <article class="card skill-card">
+                    <div class="skill-hud">
+                        <span class="skill-code">MOD.02 // APPS</span>
+                        <span class="skill-status"><i></i>READY</span>
+                    </div>
+                    <h3>Web &amp; Mobile</h3>
+                    <p>Responsive web &amp; cross-platform apps.</p>
+                    <span class="chips">
+                        <b>HTML5</b>
+                        <b>CSS3</b>
+                        <b>Flask</b>
+                        <b>Flutter</b>
+                    </span>
+                </article>
+
+
+                <article class="card skill-card">
+                    <div class="skill-hud">
+                        <span class="skill-code">MOD.03 // AI/ML</span>
+                        <span class="skill-status"><i></i>READY</span>
+                    </div>
+                    <h3>AI &amp; Machine Learning</h3>
+                    <p>Intelligent detection &amp; NLP workflows.</p>
+                    <span class="chips">
+                        <b>Python</b>
+                        <b>AI</b>
+                        <b>ML</b>
+                    </span>
+                </article>
+
+
+                <article class="card skill-card">
+                    <div class="skill-hud">
+                        <span class="skill-code">MOD.04 // SECOPS</span>
+                        <span class="skill-status"><i></i>ARMED</span>
+                    </div>
+                    <h3>Cybersecurity</h3>
+                    <p>Ethical hacking &amp; threat analysis.</p>
+                    <span class="chips">
+                        <b>Linux</b>
+                        <b>Ethical Hacking</b>
+                        <b>App Security</b>
+                    </span>
+                </article>
+
+
+                <article class="card skill-card">
+                    <div class="skill-hud">
+                        <span class="skill-code">MOD.05 // 3D/FX</span>
+                        <span class="skill-status"><i></i>LIVE</span>
+                    </div>
+                    <h3>3D &amp; Motion</h3>
+                    <p>Interactive WebGL &amp; scroll choreography.</p>
+                    <span class="chips">
+                        <b>Three.js</b>
+                        <b>GSAP</b>
+                        <b>WebGL</b>
+                        <b>Vite</b>
+                    </span>
+                </article>
+
+
+                <article class="card skill-card">
+                    <div class="skill-hud">
+                        <span class="skill-code">MOD.06 // DATA</span>
+                        <span class="skill-status"><i></i>SYNCED</span>
+                    </div>
+                    <h3>Data &amp; Backend</h3>
+                    <p>Lightweight APIs &amp; structured storage.</p>
+                    <span class="chips">
+                        <b>SQLite</b>
+                        <b>REST APIs</b>
+                        <b>Flask</b>
+                    </span>
+                </article>
+
+            </div>
+
+            <div class="tools-dock" aria-label="My development and security tools">
+                <span class="tools-dock__label">MY TOOLS //</span>
+                <div class="tools-dock__list">
+                    <span>VS Code</span>
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>Linux</span>
+                    <span>Android Studio</span>
+                    <span>SQLite</span>
+                    <span>Vite</span>
+                    <span>Postman</span>
+                    <span>Wireshark</span>
+                </div>
+            </div>
+
+        </section>
+
+
+      
+<!-- PROJECTS SECTION -->
+<section class="tunnel-text clickable"
+    id="t-projects"
+    aria-labelledby="projects-title">
+
+    <p class="tag">03 / PROJECTS</p>
+
+    <h2 id="projects-title">MY PROJECTS</h2>
+
+    <p>
+        Exploring ideas, building solutions and creating
+        technology that makes a difference. Select any module to inspect.
+    </p>
+
+    <div class="cards">
+
+        <!-- PROJECT 1 -->
+        <button type="button" class="card project-card" data-project="safeguard">
+            <span class="card-head">
+                <span class="card-index">01 // MOBILE</span>
+                <span class="card-action">Inspect ↗</span>
+            </span>
+
+            <h3>SafeGuard Ride’n</h3>
+
+            <p>
+                A safety-focused ride assistance application
+                designed to improve passenger security and
+                provide a safer transportation experience.
+            </p>
+
+            <span class="chips">
+                <b>Mobile App</b>
+                <b>Software Development</b>
+            </span>
+        </button>
+
+
+        <!-- PROJECT 2 -->
+        <button type="button" class="card project-card" data-project="school">
+            <span class="card-head">
+                <span class="card-index">02 // WEB &amp; DB</span>
+                <span class="card-action">Inspect ↗</span>
+            </span>
+
+            <h3>School Management System</h3>
+
+            <p>
+                A digital school management solution designed
+                to simplify student information management,
+                academic administration and school operations.
+            </p>
+
+            <span class="chips">
+                <b>Web Development</b>
+                <b>Database</b>
+            </span>
+        </button>
+
+
+        <!-- PROJECT 3 -->
+        <button type="button" class="card project-card" data-project="legal">
+            <span class="card-head">
+                <span class="card-index">03 // AI &amp; PYTHON</span>
+                <span class="card-action">Inspect ↗</span>
+            </span>
+
+            <h3>AI Powered Legal Advisor</h3>
+
+            <p>
+                An AI-powered legal assistance platform
+                designed to help users understand legal
+                information and receive preliminary
+                legal guidance.
+            </p>
+
+            <span class="chips">
+                <b>Python</b>
+                <b>Artificial Intelligence</b>
+                <b>Web Development</b>
+            </span>
+        </button>
+
+
+        <!-- PROJECT 4 -->
+        <button type="button" class="card project-card" data-project="phishing">
+            <span class="card-head">
+                <span class="card-index">04 // CYBERSECURITY</span>
+                <span class="card-action">Inspect ↗</span>
+            </span>
+
+            <h3>AI Phishing URL Detector</h3>
+
+            <p>
+                A machine learning-based cybersecurity
+                application that analyzes website URLs
+                and identifies potentially malicious
+                and phishing websites.
+            </p>
+
+            <span class="chips">
+                <b>Python</b>
+                <b>Machine Learning</b>
+                <b>Cybersecurity</b>
+            </span>
+        </button>
+
+    </div>
+
+</section>
+
+
+
+        <!-- CONTACT SECTION -->
+        <section class="tunnel-text clickable"
+            id="t-contact"
+            aria-labelledby="contact-title">
+
+            <p class="tag">
+                04 / CONTACT
+            </p>
+
+            <h2 id="contact-title">
+                LET'S CONNECT
+            </h2>
+
+            <p>
+                Have an exciting project, an innovative idea
+                or a career opportunity?
+
+                Let's connect and build something meaningful.
+            </p>
+
+
+            <div class="links">
+
+                <a href="mailto:arjunkizhakkumpuram@gmail.com">
+                    Email Me
+                </a>
+
+                <!-- Replace with your GitHub username -->
+                <a href="https://github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+                <!-- Replace with your LinkedIn username -->
+                <a href="https://www.linkedin.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+
+            </div>
+
+
+            <p class="footer">
+                © 2026 Arjun. All Rights Reserved.
+                Built with Three.js & GSAP.
+            </p>
+
+        </section>
+
+
+        <!-- SCROLL ANIMATION SPACE -->
+        <div class="scroll-space" aria-hidden="true"></div>
+
+
+    </main>
+
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="project-modal__backdrop" data-modal-close></div>
+        <div class="project-modal__panel">
+            <div class="project-modal__topbar">
+                <span class="project-modal__eyebrow" id="modal-eyebrow">01 // PROJECT</span>
+                <button type="button" class="project-modal__close" id="modal-close" aria-label="Close project modal">
+                    ✕
+                </button>
+            </div>
+
+            <div class="project-modal__layout">
+                <div class="project-modal__stage">
+                    <div class="project-modal__canvas" id="modal-3d" aria-label="Interactive 3D project model"></div>
+                    <span class="project-modal__hint">DRAG TO ROTATE 3D MODEL</span>
+                </div>
+
+                <div class="project-modal__body">
+                    <h3 class="project-modal__title" id="modal-title"></h3>
+                    <p class="project-modal__summary" id="modal-summary"></p>
+
+                    <div class="project-modal__section">
+                        <h4>Architecture &amp; Highlights</h4>
+                        <ul class="project-modal__list" id="modal-highlights"></ul>
+                    </div>
+
+                    <div class="project-modal__section">
+                        <h4>Stack &amp; Focus</h4>
+                        <div class="chips" id="modal-chips"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-modal__footer">
+                <button type="button" class="project-modal__nav" id="modal-prev">← Previous</button>
+                <button type="button" class="project-modal__nav" id="modal-next">Next →</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- THREE JS ENTRY POINT -->
+    <script type="module" src="/src/main.js"></script>
+
+</body>
+
+</html>
