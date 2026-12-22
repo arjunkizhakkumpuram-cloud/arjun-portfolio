@@ -107,6 +107,7 @@ export function initProjectsModal({ onOpen, onClose } = {}) {
         openerEl = trigger || null;
         renderProject(key);
         modal.hidden = false;
+        document.body.classList.add('modal-open');
         viewer?.start();
         requestAnimationFrame(() => {
             modal.classList.add('open');
@@ -118,6 +119,7 @@ export function initProjectsModal({ onOpen, onClose } = {}) {
     function closeModal() {
         if (modal.hidden) return;
         modal.classList.remove('open');
+        document.body.classList.remove('modal-open');
         viewer?.stop();
         clearTimeout(closeTimer);
         closeTimer = setTimeout(() => {
@@ -150,6 +152,24 @@ export function initProjectsModal({ onOpen, onClose } = {}) {
     window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !modal.hidden) {
             closeModal();
+            return;
+        }
+
+        if (e.key === 'Tab' && !modal.hidden) {
+            const focusable = modal.querySelectorAll(
+                'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusable.length) return;
+
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         }
     });
 }

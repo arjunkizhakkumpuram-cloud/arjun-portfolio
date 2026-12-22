@@ -1,7 +1,9 @@
 import * as THREE from 'three';
+import './css/style.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadLaptop } from './laptop.js';
 import { createTunnel } from './js/tunnel.js';
 import { createSkills } from './js/skills.js';
@@ -105,14 +107,14 @@ function initApp() {
     scene.add(camLight);
 
     // environment map so the GLB's PBR materials don't look flat or black
-    import('three/addons/environments/RoomEnvironment.js')
-        .then(({ RoomEnvironment }) => {
-            const pmrem = new THREE.PMREMGenerator(renderer);
-            scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-            if ('environmentIntensity' in scene) scene.environmentIntensity = 0.6;
-            pmrem.dispose();
-        })
-        .catch((err) => console.warn('Environment map skipped:', err));
+    try {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+        if ('environmentIntensity' in scene) scene.environmentIntensity = 0.6;
+        pmrem.dispose();
+    } catch (err) {
+        console.warn('Environment map skipped:', err);
+    }
 
     // ---------- Tunnel stars + skill symbols (all particles) ----------
     const tunnel = createTunnel(scene);
